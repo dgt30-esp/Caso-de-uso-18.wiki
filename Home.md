@@ -2,7 +2,7 @@ El **caso de uso 18** está dedicado a la notificación automática en tiempo re
 
 La plataforma DGT3.0 recibirá y enviará, mediante mensajería MQTT, los mensajes de entrada y salida de los vehículos en una parada interurbana.
 
-# Definiciones
+### Definiciones
 * Entrada en la parada: Instante en el que se detecta que un vehículo se encuentra en un radio inferior a 300 metros de la localización de una parada, donde tenga prevista su detención, tanto por razones comerciales como técnicas, antes de llevarla a cabo.
 * Parada interurbana: localización de una parada, tanto comercial como técnica, de un vehículo, que se realice en líneas interurbanas en plena carretera, fuera de estaciones de autobuses habilitadas correctamente para la subida y bajada de viajeros. Estas paradas deben ser identificadas por los productores de la información.
 * Salida de una parada: Instante en el que se detecta que un vehículo se encuentra en un radio inferior a 300 metros de la localización de una parada donde tenga prevista su detención tanto por razones comerciales como técnicas, después de llevarla a cabo.
@@ -37,7 +37,7 @@ A continuación, se muestra un ejemplo de entrada:
   "eventTypeId": 2
 }
 ```
-# Requisitos para el envío de información
+### Requisitos para el envío de información
 Para que la información proporcionada por los productores sea de utilidad se marcan los siguientes requisitos:
 * Retardo inferior a 5 segundos desde la detección de la entrada hasta el envío del mensaje a DGT3.0.
 * Antigüedad de los mensajes inferior a 10 segundos.
@@ -52,7 +52,7 @@ El consumidor se suscribirá al tópico o tópicos cuya información le interese
 
 Así, si está interesado en una provincia concreta se suscribirá al tópico out_usecase18_ine/provinceId o en el caso de querer consumir todas las provincias, al tópico out_usecase18_ine/#
 
-Ejemplo con MQTTExplorer
+Ejemplo con MQTTExplorer:
 <img width="1061" alt="image" src="https://github.com/user-attachments/assets/32b42917-9539-405b-ba06-93817119f1f4">
 
 
