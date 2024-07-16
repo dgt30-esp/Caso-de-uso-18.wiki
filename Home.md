@@ -12,7 +12,7 @@ La conexión al sistema se realizará mediante la suscripción a un tópico conf
 A continuación se muestra la URL con la que se accede a las funcionalidades:
 | Modo | URL | Descripción |
 |------|-----|-------------|
-| Publicación y Suscripción | <mqtt://mqtt.pre.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación y suscripción |
+| Publicación y Suscripción | <mqtt://mqtt.preproduction.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación y suscripción |
 
 ## Publicación
 El productor enviará los mensajes al tópico **in_usecase18_busstop** a medida que se generen.
