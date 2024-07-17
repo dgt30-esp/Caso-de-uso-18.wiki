@@ -5,7 +5,7 @@ La plataforma DGT3.0 recibirá y enviará, mediante mensajería MQTT, los mensaj
 ### Definiciones
 * Entrada en la parada: Instante en el que se detecta que un vehículo se encuentra en un radio inferior a 300 metros de la localización de una parada, donde tenga prevista su detención, tanto por razones comerciales como técnicas, antes de llevarla a cabo.
 * Parada interurbana: localización de una parada, tanto comercial como técnica, de un vehículo, que se realice en líneas interurbanas en plena carretera, fuera de estaciones de autobuses habilitadas correctamente para la subida y bajada de viajeros. Estas paradas deben ser identificadas por los productores de la información.
-* Salida de una parada: Instante en el que se detecta que un vehículo se encuentra en un radio inferior a 300 metros de la localización de una parada donde tenga prevista su detención tanto por razones comerciales como técnicas, después de llevarla a cabo.
+* Salida de una parada: Instante en el que se detecta que un vehículo se encuentra en un radio superior a 300 metros de la localización de una parada donde tenga prevista su detención tanto por razones comerciales como técnicas, después de llevarla a cabo.
 
 La conexión al sistema se realizará mediante la suscripción a un tópico configurado en el broker MQTT de la plataforma DGT3.0. La conexión requerirá credenciales con usuario y password para el cliente. El cliente configurará un clientId en la conexión, que se le facilitará junto a las credenciales de acceso. El broker permitirá tanto la recepción como la publicación de mensajes.
 
