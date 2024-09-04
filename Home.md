@@ -55,5 +55,9 @@ Así, si está interesado en una provincia concreta se suscribirá al tópico ou
 Ejemplo con MQTTExplorer:
 <img width="1061" alt="image" src="https://github.com/user-attachments/assets/32b42917-9539-405b-ba06-93817119f1f4">
 
+---
+
+Se puede encontrar más información y un ejemplo de conexión [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
+
 
 
