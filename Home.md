@@ -52,14 +52,14 @@ Para que la información proporcionada por los productores sea de utilidad se ma
 * Los productores deben enviar los mensajes desde la plataforma del fabricante.
 * La plataforma del fabricante será responsable de proporcionar la información correctamente.
 
-Ejemplo de publicador accesible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT#ejemplo-publicador-mqtt)
+Ejemplo de publicador accesible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT#ejemplo-publicador-mqtt).
 
 ### Suscripción
 El consumidor se suscribirá al tópico o tópicos cuya información le interese recabar. La nomenclatura de los tópicos de publicación será: **out_usecase18_ine.provinceId**, donde provinceId será el identificador INE de la provincia donde afecta el mensaje.
 
 Así, si está interesado en una provincia concreta se suscribirá al tópico out_usecase18_ine/provinceId o en el caso de querer consumir todas las provincias, al tópico out_usecase18_ine/#
 
-Ejemplo de subscritor accesible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT#ejemplo-consumidor-mqtt)
+Ejemplo de subscritor accesible [aquí](https://github.com/dgt30-esp/General/wiki/MQTT#ejemplo-consumidor-mqtt).
 
 Ejemplo con MQTTExplorer:
 <img width="1061" alt="image" src="https://github.com/user-attachments/assets/32b42917-9539-405b-ba06-93817119f1f4">
