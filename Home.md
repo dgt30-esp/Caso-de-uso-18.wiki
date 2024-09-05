@@ -2,7 +2,7 @@ El **caso de uso 18** está dedicado a la notificación automática en tiempo re
 
 La plataforma DGT3.0 recibirá y enviará, mediante mensajería MQTT, los mensajes de entrada y salida de los vehículos en una parada interurbana.
 
-### Definiciones
+## Definiciones
 * Entrada en la parada: Instante en el que se detecta que un vehículo se encuentra en un radio inferior a 300 metros de la localización de una parada, donde tenga prevista su detención, tanto por razones comerciales como técnicas, antes de llevarla a cabo.
 * Parada interurbana: localización de una parada, tanto comercial como técnica, de un vehículo, que se realice en líneas interurbanas en plena carretera, fuera de estaciones de autobuses habilitadas correctamente para la subida y bajada de viajeros. Estas paradas deben ser identificadas por los productores de la información.
 * Salida de una parada: Instante en el que se detecta que un vehículo se encuentra en un radio superior a 300 metros de la localización de una parada donde tenga prevista su detención tanto por razones comerciales como técnicas, después de llevarla a cabo.
@@ -12,11 +12,16 @@ La conexión al sistema se realizará mediante la suscripción a un tópico conf
 A continuación se muestra la URL con la que se accede a las funcionalidades:
 | Modo | URL | Descripción |
 |------|-----|-------------|
-| Publicación y Suscripción | <mqtt://preproduction.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación y suscripción |
+| Publicación y Suscripción | <ssl://preproduction.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación y suscripción |
 
-## Publicación
+## Funcionalidad del caso de uso 18
+
+A este caso de uso será posible conectarse para suscribirse a la información ofrecida por la plataforma DGT3.0, como también será posible conectarse para enviar información a la plataforma. Tanto para la suscripción como la publicación se usará la interfaz MQTT [(información)](https://github.com/dgt30-esp/General/wiki/MQTT).
+A continuación se explican ambos modos de conexión.
+
+### Publicación
 El productor enviará los mensajes al tópico **in_usecase18_busstop** a medida que se generen.
-Para representar la información proporcionada por los autobuses se plantean los siguientes atributos que serán modelados en formato JSON:
+Para enviar la información proporcionada por los autobuses serán necesarios los siguientes atributos modelados en formato JSON:
   | Atributo | Descripción |
   |------|---------|
   | timestamp | ISO Timestamp del instante del evento en UTC |
@@ -26,7 +31,7 @@ Para representar la información proporcionada por los autobuses se plantean los
   | lat | Latitud geográfica en grados decimales de la parada |
   | eventTypeId | Tipo de evento: 2: entrada; 3: salida |
 
-A continuación, se muestra un ejemplo de entrada:
+A continuación, se muestra un ejemplo de mensaje correctamente formado para ser enviado al sistema:
 ```json
 {
   "timestamp": "2024-07-16T07:17:45.000Z",
@@ -37,7 +42,7 @@ A continuación, se muestra un ejemplo de entrada:
   "eventTypeId": 2
 }
 ```
-### Requisitos para el envío de información
+#### Requisitos para el envío de información
 Para que la información proporcionada por los productores sea de utilidad se marcan los siguientes requisitos:
 * Retardo inferior a 5 segundos desde la detección de la entrada hasta el envío del mensaje a DGT3.0.
 * Antigüedad de los mensajes inferior a 10 segundos.
@@ -47,7 +52,7 @@ Para que la información proporcionada por los productores sea de utilidad se ma
 * Los productores deben enviar los mensajes desde la plataforma del fabricante.
 * La plataforma del fabricante será responsable de proporcionar la información correctamente.
 
-## Suscripción
+### Suscripción
 El consumidor se suscribirá al tópico o tópicos cuya información le interese recabar. La nomenclatura de los tópicos de publicación será: **out_usecase18_ine.provinceId**, donde provinceId será el identificador INE de la provincia donde afecta el mensaje.
 
 Así, si está interesado en una provincia concreta se suscribirá al tópico out_usecase18_ine/provinceId o en el caso de querer consumir todas las provincias, al tópico out_usecase18_ine/#
@@ -57,7 +62,7 @@ Ejemplo con MQTTExplorer:
 
 ---
 
-Se puede encontrar más información y un ejemplo de conexión [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
+Se puede encontrar más información y un ejemplo de ambos modos de conexión [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
 
 
 
