@@ -42,6 +42,16 @@ A continuación, se muestra un ejemplo de mensaje correctamente formado para ser
   "eventTypeId": 2
 }
 ```
+Descripción de los campos para el caso de uso de Paradas de autobús a través de la plataforma DGT 3.0.
+
+- actionId (texto): Identificador único del evento
+- timestamp (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 15 segundos de antigüedad con respecto a la hora UTC. La fecha debe finalizar con el carácter 'Z' que marca que está en UTC
+- lon (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+- lat (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+- eventTypeId (número entero): identificador del tipo de evento
+- companyId (número entero): identificador de la compañía publicadora
+
+
 #### Requisitos para el envío de información
 Para que la información proporcionada por los productores sea de utilidad se marcan los siguientes requisitos:
 * Retardo inferior a 5 segundos desde la detección de la entrada hasta el envío del mensaje a DGT3.0.
