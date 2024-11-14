@@ -14,6 +14,7 @@ A continuación se muestran las URLs con la que se acceden a las diferentes func
 |------|-----|-------------|
 | Publicación | <ssl://preproduction.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación |
 | Suscripción | <ssl://production.cmobility30.es:8883> | Endpoint para la suscripción |
+
 Una vez que los proveedores publiquen información correctamente en el entorno de preproducción, deberán solicitar las credenciales para producción.
 
 ## Funcionalidad del caso de uso 18
