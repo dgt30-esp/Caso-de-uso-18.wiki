@@ -9,10 +9,12 @@ La plataforma DGT3.0 recibirá y enviará, mediante mensajería MQTT, los mensaj
 
 La conexión al sistema se realizará mediante la suscripción a un tópico configurado en el broker MQTT de la plataforma DGT3.0. La conexión requerirá credenciales con usuario y password para el cliente. El cliente configurará un clientId en la conexión, que se le facilitará junto a las credenciales de acceso. El broker permitirá tanto la recepción como la publicación de mensajes.
 
-A continuación se muestra la URL con la que se accede a las funcionalidades:
+A continuación se muestran las URLs con la que se acceden a las diferentes funcionalidades, la de publicación (la integración se realizará en el entorno de preproducción) y la de suscripción (directamente al entorno de producción):
 | Modo | URL | Descripción |
 |------|-----|-------------|
-| Publicación y Suscripción | <ssl://preproduction.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación y suscripción |
+| Publicación | <ssl://preproduction.cmobility30.es:8883> | Endpoint del entorno de integración para la publicación |
+| Suscripción | <ssl://production.cmobility30.es:8883> | Endpoint para la suscripción |
+Una vez que los proveedores publiquen información correctamente en el entorno de preproducción, deberán solicitar las credenciales para producción.
 
 ## Funcionalidad del caso de uso 18
 
